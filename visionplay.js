@@ -7,7 +7,7 @@
 (function () {
     "use strict";
 
-    var VERSAO = "1.0.0";
+    var VERSAO = "1.0.1";
     var CHAVE_CONFIG = "visionplay_msx_config";
     var TIMEOUT_MS = 25000;
 
@@ -23,9 +23,7 @@
     // Proxies usados quando o servidor da lista não libera CORS
     // ou quando o MSX está em HTTPS e a lista é HTTP.
     var PROXIES = [
-        function (u) { return "https://corsproxy.io/?url=" + encodeURIComponent(u); },
-        function (u) { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); },
-        function (u) { return "https://api.codetabs.com/v1/proxy/?quest=" + encodeURIComponent(u); }
+        function (u) { return "https://visionplay-proxy.vercel.app/api/proxy?url=" + encodeURIComponent(u); }
     ];
 
     /**************************************************************************/
@@ -138,7 +136,7 @@
     function baixarTexto(url, ok, erro) {
         var tentativas = [];
         // Página em HTTPS não consegue ler HTTP direto (conteúdo misto): pula a tentativa direta
-        if (!(paginaEmHttps() && /^http:\/\//i.test(url))) tentativas.push(url);
+        tentativas.push(url); // direto do aparelho (o painel bloqueia servidores de nuvem)
         for (var i = 0; i < PROXIES.length; i++) tentativas.push(PROXIES[i](url));
         var ultimoErro = "";
         var idx = 0;
