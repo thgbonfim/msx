@@ -1,0 +1,9 @@
+{
+    "name": "Vision Play",
+    "version": "1.0.0",
+    "parameter": "menu:request:interaction:init@{PREFIX}{SERVER}/msx/visionplay.html",
+    "launcher": {
+        "icon": "live-tv",
+        "color": "msx-black-soft"
+    }
+}
