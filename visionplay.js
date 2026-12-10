@@ -447,9 +447,11 @@
             if (teclado.campo === "m3u") cfg.modo = "m3u";
             if (teclado.campo === "servidor" || teclado.campo === "usuario" || teclado.campo === "senha") cfg.modo = "xtream";
             salvarConfig(cfg);
+            teclado.recarregando = false;
             TVXInteractionPlugin.executeAction("[back|reload:content]");
             return;
         }
+        teclado.recarregando = true;
         TVXInteractionPlugin.executeAction("reload:content");
     }
 
@@ -710,9 +712,13 @@
                 else if (dataId.indexOf("kb-") === 0) {
                     var campo = dataId.substring(3);
                     if (!CAMPOS[campo]) { callback(null); return; }
-                    teclado.campo = campo;
-                    teclado.valor = lerConfig()[campo] || "";
-                    teclado.maiusculas = false;
+                    if (teclado.recarregando && teclado.campo === campo) {
+                        teclado.recarregando = false;
+                    } else {
+                        teclado.campo = campo;
+                        teclado.valor = lerConfig()[campo] || "";
+                        teclado.maiusculas = false;
+                    }
                     callback(telaTeclado());
                 }
                 else callback(null);
