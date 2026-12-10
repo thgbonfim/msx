@@ -1,0 +1,51 @@
+VISION PLAY PARA MEDIA STATION X (MSX) - TV SAMSUNG
+====================================================
+
+ARQUIVOS DESTA PASTA
+- start.json       -> o MSX lê este arquivo primeiro
+- visionplay.html  -> página do plugin
+- visionplay.js    -> o app (menus, lista, teclado na tela)
+
+PASSO 1 - HOSPEDAR DE GRAÇA NO GITHUB PAGES
+1. Crie uma conta em https://github.com (se ainda não tiver).
+2. Crie um repositório NOVO, PÚBLICO, com o nome exato:  msx
+3. No repositório: "Add file" > "Upload files" e envie os 3 arquivos
+   (start.json, visionplay.html, visionplay.js), soltos na raiz do repositório.
+4. Vá em Settings > Pages > "Build and deployment":
+   Source = "Deploy from a branch", Branch = "main", pasta "/ (root)" > Save.
+5. Espere 1 a 2 minutos e abra no navegador do PC:
+   https://SEUUSUARIO.github.io/msx/start.json
+   Se aparecer o texto do start.json, está no ar.
+
+PASSO 2 - TESTAR NO PC ANTES DA TV (opcional)
+Abra no Chrome:
+https://msx.benzac.de/?start=menu:request:interaction:init@https://SEUUSUARIO.github.io/msx/visionplay.html
+
+PASSO 3 - NA TV SAMSUNG
+1. Instale o "Media Station X" pela loja da Samsung e abra.
+2. Vá em Settings > Start Parameter > Setup.
+3. Ative o cadeado (modo HTTPS) e digite:  SEUUSUARIO.github.io
+4. Confirme. O MSX vai abrir o Vision Play sempre que for iniciado.
+
+PASSO 4 - CONFIGURAR A LISTA (na TV, com o controle)
+Menu "Configurar lista":
+- "Tipo de lista": Xtream (servidor + usuário + senha) ou Link M3U.
+- Clique em cada campo para digitar no teclado da tela e depois em "Salvar".
+  A tecla ABC/abc troca maiúsculas e minúsculas (senha diferencia!).
+- Se colar um link do tipo .../get.php?username=...&password=..., ele vira
+  Xtream automaticamente (mais rápido).
+- "Testar conexão" mostra se o login funcionou e a data de vencimento.
+- Se algum canal ao vivo não abrir, troque "Formato dos canais ao vivo"
+  de HLS (m3u8) para TS, ou o contrário.
+
+OBSERVAÇÕES
+- Atualizar o app: troque os arquivos no GitHub. A TV pega a versão nova ao
+  reabrir o MSX (pode levar alguns minutos por causa do cache do GitHub).
+- Como o MSX roda em HTTPS e quase todo painel IPTV é HTTP, a lista é lida
+  através de proxies públicos (corsproxy.io, allorigins, codetabs), os mesmos
+  que o app original já usava. Se todos estiverem fora do ar, o menu mostra
+  "Não deu certo" com botão "Tentar de novo". Os vídeos em si NÃO passam pelo
+  proxy: tocam direto do servidor.
+- Listas M3U muito grandes (dezenas de MB) podem falhar pelos proxies.
+  Prefira o modo Xtream: ele baixa uma categoria por vez.
+- A aba Games, licença e pagamento não foram para esta versão.
